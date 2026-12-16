@@ -1,0 +1,11 @@
+Cross-Server Lottery for ARK: Survival Evolved / Aquatica
+
+All ARK server instances on this PC share one lottery round and one pool through the shared state file.
+
+Commands:
+- /lottery      Buy one ticket with ArkShop points.
+- /lotteryinfo  View the shared pool and time remaining.
+
+Each round begins with a random starting pool from RandomBonusMin to RandomBonusMax. Tickets are charged using the ArkShop plugin already loaded by ARK and every ticket is added to that pool. The winner receives the configured percentage of the final pool.
+
+No MySQL Connector/ODBC or MySQL credentials are needed in Lottery's config. Set SharedStateFile to the same C: path in every server's Lottery config. ArkShop continues to use your existing remote MySQL connection for points.

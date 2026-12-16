@@ -1,0 +1,45 @@
+// Commands:
+//   /lottery     - buy a ticket for the current pool (costs TicketPrice
+//                  ArkShop points).
+//   /lotteryinfo - view the current pool size and time left.
+{
+  "Lottery": {
+    // Name shown before this plugin's in-game chat messages.
+    "Sender": "Lottery",
+
+    // Shared JSON state file used to keep one lottery pool synced across
+    // every server in the cluster (all servers must point at the same
+    // shared path). Locked with a named mutex ("ArkLotterySharedState")
+    // while being read/written, so concurrent servers don't corrupt it.
+    "SharedStateFile": "C:\\ArkLottery\\shared-lottery.json",
+
+    // ArkShop points cost per ticket. Spent via ArkShop's exported
+    // SpendPoints function - ArkShop must load before this plugin.
+    "TicketPrice": 1000,
+
+    // How long a round stays open for ticket sales once it starts, in
+    // minutes.
+    "MinutesToRun": 5,
+
+    // Minimum number of players who must have bought a ticket for the
+    // round to actually pay out. If fewer entered when the round ends,
+    // every ticket is refunded instead and the round is cancelled.
+    "MinPlayers": 2,
+
+    // Percentage of the pool paid out to the winner (100 = the whole pool).
+    "WinPercentage": 100,
+
+    // A new round starts with a random bonus added to the pool before any
+    // tickets are sold, chosen uniformly between these two values.
+    "RandomBonusMin": 500,
+    "RandomBonusMax": 9000,
+
+    // Reserved for periodic status ticks - not currently used to send any
+    // message on its own; use /lotteryinfo to check pool/time remaining.
+    "StatusIntervalSeconds": 180,
+
+    // Cooldown between the end of one round and the start of the next, in
+    // minutes.
+    "CooldownMinutes": 60
+  }
+}

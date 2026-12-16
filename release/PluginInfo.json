@@ -1,0 +1,7 @@
+{
+  "FullName": "Cross-Server Lottery",
+  "Description": "Shared MySQL ArkShop-points lottery with a random bonus",
+  "Version": 2.3,
+  "MinApiVersion": 3.56,
+  "Dependencies": ["ArkShop"]
+}

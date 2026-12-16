@@ -1,0 +1,14 @@
+{
+  "Lottery": {
+    "Sender": "Lottery",
+    "SharedStateFile": "C:\\ArkLottery\\shared-lottery.json",
+    "TicketPrice": 1000,
+    "MinutesToRun": 5,
+    "MinPlayers": 2,
+    "WinPercentage": 100,
+    "RandomBonusMin": 500,
+    "RandomBonusMax": 9000,
+    "StatusIntervalSeconds": 180,
+    "CooldownMinutes": 60
+  }
+}
